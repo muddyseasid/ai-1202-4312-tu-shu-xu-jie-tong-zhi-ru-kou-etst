@@ -1,0 +1,77 @@
+{
+  "edition": 2,
+  "stamp": "80b4a1638133f790f6aaa256d1e8938112bec4a7f7577837e768375e068d1df6",
+  "history": [
+    {
+      "sequence": 2,
+      "parent": 1,
+      "stamp": "80b4a1638133f790f6aaa256d1e8938112bec4a7f7577837e768375e068d1df6",
+      "source": "approved-correction",
+      "written_at": 1796176950
+    },
+    {
+      "sequence": 1,
+      "parent": 0,
+      "stamp": "1bb5c77facc9d31c8e587c35b5a1308bed8da7f4768902d679b58543819335b2",
+      "source": "initial-shipment",
+      "written_at": 1796176800
+    }
+  ],
+  "current_records": 5,
+  "remembered_withdrawals": 1,
+  "dictionary_entries": 1,
+  "traffic": {
+    "recent_receipts": 3,
+    "outcomes": {
+      "matched": 3
+    },
+    "by_edition": {
+      "2": 2,
+      "1": 1
+    },
+    "observed_signal_head": 3,
+    "uncovered": 0,
+    "reason_totals": {
+      "ALTERNATE_NOTICE_SUPPRESSED": 3
+    },
+    "renewal_stream": {
+      "assignment_by_medium": {
+        "email": {
+          "assignments": {
+            "assist": 1
+          },
+          "highest_sample_ratio_signal": 27.0,
+          "automatic_fallbacks": 0
+        },
+        "sms": {
+          "assignments": {
+            "standard": 1,
+            "assist": 1
+          },
+          "highest_sample_ratio_signal": 27.0,
+          "automatic_fallbacks": 0
+        }
+      },
+      "ineligible_by_version": {
+        "1": 0,
+        "2": 0
+      },
+      "assignment_health": [
+        {
+          "version": 1,
+          "channel": "email",
+          "experiences": 1,
+          "highest_exposure_count": 3,
+          "fallbacks": 0
+        },
+        {
+          "version": 2,
+          "channel": "sms",
+          "experiences": 2,
+          "highest_exposure_count": 3,
+          "fallbacks": 0
+        }
+      ]
+    }
+  }
+}

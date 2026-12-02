@@ -1,0 +1,109 @@
+{
+  "edition": 2,
+  "settings_stamp": "80b4a1638133f790f6aaa256d1e8938112bec4a7f7577837e768375e068d1df6",
+  "signal_head": 3,
+  "request": "canonical-new-exclusion",
+  "status": "matched",
+  "operation": "route-renewal",
+  "rows": [
+    {
+      "key": "desk-b",
+      "label": "续期条件引导",
+      "revision": 1,
+      "group": "south",
+      "until": 1796205600,
+      "rank": 1,
+      "reason": "CHANNEL_MUTUAL_EXCLUSION",
+      "score": 1.0,
+      "details": {
+        "variant": "standard",
+        "bucket": 6260,
+        "channel": "sms",
+        "exposure_count": 3,
+        "sample_ratio_chi_square": 27.0,
+        "planned_percent": 10.0,
+        "published_basis_points": 1000,
+        "listing_revision": 1,
+        "record_opens": 1796173200,
+        "record_closes": 1796205600
+      },
+      "sources": [
+        "lexical",
+        "anchor"
+      ],
+      "matched": [
+        "图书",
+        "续借"
+      ]
+    }
+  ],
+  "metrics": {
+    "considered": 2,
+    "indexed": 3,
+    "rendered": 1,
+    "eligible": 1,
+    "withheld": 1,
+    "query_coverage": 0.6666666666666666
+  },
+  "filters": {
+    "ALTERNATE_NOTICE_SUPPRESSED": 1
+  },
+  "query": {
+    "effective": "看 图书 续借 复核",
+    "follows_context": true,
+    "changes": [
+      {
+        "start": 2,
+        "stop": 5,
+        "surface": "还能借",
+        "replacement": "图书 续借 复核",
+        "priority": 14
+      }
+    ]
+  },
+  "business_checks": {
+    "notice_cohort": {
+      "assigned_branch": "junior",
+      "channel_selected": "sms",
+      "remaining_renewals": 2,
+      "dispositions": {
+        "STRATUM_SUPPORT_MISSING": 0,
+        "NOT_ELIGIBLE_TO_RENEW": 0
+      },
+      "observed_exposure_count": {
+        "desk-b": 3
+      },
+      "material_checks_complete": true
+    }
+  },
+  "retrieval_paths": {
+    "lexical": 2,
+    "anchor": 2,
+    "domain": 0
+  },
+  "versions": {
+    "terms": 2,
+    "index": 2,
+    "policy": 2,
+    "receipt": 2
+  },
+  "business_result": {
+    "assignment": "standard",
+    "bucket": 6260,
+    "has_route": true,
+    "gate": "CHANNEL_MUTUAL_EXCLUSION"
+  },
+  "renewal_stream": {
+    "delivered_exposures": 3,
+    "issued_by_group": {
+      "south": [
+        {
+          "record": "desk-b",
+          "revision": 1,
+          "reason": "CHANNEL_MUTUAL_EXCLUSION"
+        }
+      ]
+    },
+    "omitted_candidates": 0
+  }
+}

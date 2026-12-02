@@ -1,0 +1,14 @@
+{
+  "at": 1796176810,
+  "request": "followup-old-entry-still-valid",
+  "follows": "replay-normal",
+  "query": "还有呢",
+  "facts": {
+    "reader": "card-00912",
+    "branch": "junior",
+    "renewals_left": 2,
+    "mode": "sms",
+    "exclude_group": "reminder"
+  },
+  "limit": 6
+}

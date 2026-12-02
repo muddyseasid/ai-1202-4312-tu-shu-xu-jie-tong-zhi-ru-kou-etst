@@ -1,0 +1,7 @@
+{
+  "at": 1796176810,
+  "request": "http-anon-smoke",
+  "query": "看 还能借",
+  "facts": {"reader": "card-00912", "branch": "junior", "renewals_left": 2, "mode": "sms", "exclude_group": "reminder"},
+  "limit": 6
+}

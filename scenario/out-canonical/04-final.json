@@ -1,0 +1,110 @@
+{
+  "edition": 2,
+  "settings_stamp": "80b4a1638133f790f6aaa256d1e8938112bec4a7f7577837e768375e068d1df6",
+  "signal_head": 3,
+  "request": "canonical-current",
+  "status": "matched",
+  "operation": "route-renewal",
+  "rows": [
+    {
+      "key": "desk-a",
+      "label": "续期办理入口复核",
+      "revision": 2,
+      "group": "north",
+      "until": 1796205600,
+      "rank": 1,
+      "reason": "RENEWAL_ASSIGNED",
+      "score": 1.0,
+      "details": {
+        "variant": "assist",
+        "bucket": 6260,
+        "channel": "sms",
+        "exposure_count": 3,
+        "sample_ratio_chi_square": 27.0,
+        "planned_percent": 90.0,
+        "published_basis_points": 9000,
+        "listing_revision": 2,
+        "record_opens": 1796173200,
+        "record_closes": 1796205600
+      },
+      "sources": [
+        "lexical",
+        "anchor"
+      ],
+      "matched": [
+        "图书",
+        "续借",
+        "复核"
+      ]
+    }
+  ],
+  "metrics": {
+    "considered": 2,
+    "indexed": 3,
+    "rendered": 1,
+    "eligible": 1,
+    "withheld": 1,
+    "query_coverage": 1.0
+  },
+  "filters": {
+    "ALTERNATE_NOTICE_SUPPRESSED": 1
+  },
+  "query": {
+    "effective": "看 图书 续借 复核",
+    "follows_context": true,
+    "changes": [
+      {
+        "start": 2,
+        "stop": 5,
+        "surface": "还能借",
+        "replacement": "图书 续借 复核",
+        "priority": 14
+      }
+    ]
+  },
+  "business_checks": {
+    "notice_cohort": {
+      "assigned_branch": "junior",
+      "channel_selected": "sms",
+      "remaining_renewals": 2,
+      "dispositions": {
+        "STRATUM_SUPPORT_MISSING": 0,
+        "NOT_ELIGIBLE_TO_RENEW": 0
+      },
+      "observed_exposure_count": {
+        "desk-a": 3
+      },
+      "material_checks_complete": true
+    }
+  },
+  "retrieval_paths": {
+    "lexical": 2,
+    "anchor": 2,
+    "domain": 0
+  },
+  "versions": {
+    "terms": 2,
+    "index": 2,
+    "policy": 2,
+    "receipt": 2
+  },
+  "business_result": {
+    "assignment": "assist",
+    "bucket": 6260,
+    "has_route": true,
+    "gate": "RENEWAL_ASSIGNED"
+  },
+  "renewal_stream": {
+    "delivered_exposures": 3,
+    "issued_by_group": {
+      "north": [
+        {
+          "record": "desk-a",
+          "revision": 2,
+          "reason": "RENEWAL_ASSIGNED"
+        }
+      ]
+    },
+    "omitted_candidates": 0
+  }
+}

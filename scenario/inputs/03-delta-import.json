@@ -1,0 +1,31 @@
+{
+  "batch": "approved-correction",
+  "rows": [
+    {
+      "audience": ["reader", "reviewer"],
+      "body": "图书续借办理入口打开后核对本期额度和预约占用情况。",
+      "closes": 1796205600,
+      "fields": {
+        "age_band": "all",
+        "arm": "assist",
+        "basis_points": 9000,
+        "campaign": "renewal",
+        "horizon": 86400,
+        "min_events": 4,
+        "srm_threshold": 3.84
+      },
+      "group": "north",
+      "key": "desk-a",
+      "label": "续期办理入口复核",
+      "market": "readers",
+      "opens": 1796173200,
+      "revision": 2,
+      "tags": ["图书", "续借", "复核"]
+    },
+    {
+      "key": "archived-proof",
+      "revision": 2,
+      "withdraw": true
+    }
+  ]
+}

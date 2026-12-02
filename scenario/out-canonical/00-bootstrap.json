@@ -1,0 +1,79 @@
+{
+  "import": {
+    "batch": "initial-shipment",
+    "replayed": false,
+    "accepted": 6,
+    "quarantine": [
+      {
+        "line": 7,
+        "error": "INVALID_TEXT",
+        "field": "label"
+      },
+      {
+        "line": 8,
+        "error": "FOREIGN_MARKET",
+        "field": "market"
+      },
+      {
+        "line": 9,
+        "error": "TOP_REVISION_DISAGREEMENT",
+        "key": "contested-source"
+      },
+      {
+        "line": 10,
+        "error": "TOP_REVISION_DISAGREEMENT",
+        "key": "contested-source"
+      }
+    ]
+  },
+  "release": {
+    "changed": [
+      "archived-proof",
+      "desk-a",
+      "desk-b",
+      "early-proof",
+      "restricted-proof",
+      "work-notice"
+    ],
+    "unchanged": [],
+    "impact": {
+      "renewal_strata": [
+        {
+          "campaign": "renewal",
+          "age_band": "all",
+          "weights": {
+            "assist": 9000,
+            "standard": 1000
+          },
+          "observation_windows": [
+            86400
+          ],
+          "min_exposures_for_chi_square": 50,
+          "ambiguous_arms": [],
+          "arms_removed": []
+        }
+      ]
+    },
+    "edition": 1,
+    "parent": 0,
+    "stamp": "1bb5c77facc9d31c8e587c35b5a1308bed8da7f4768902d679b58543819335b2",
+    "records": 6
+  },
+  "signals": [
+    {
+      "event": "observed-1",
+      "sequence": 1,
+      "replayed": false
+    },
+    {
+      "event": "observed-2",
+      "sequence": 2,
+      "replayed": false
+    },
+    {
+      "event": "observed-3",
+      "sequence": 3,
+      "replayed": false
+    }
+  ]
+}

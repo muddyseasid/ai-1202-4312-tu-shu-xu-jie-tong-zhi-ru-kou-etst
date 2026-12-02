@@ -1,0 +1,13 @@
+{
+  "at": 1796176800,
+  "request": "replay-normal",
+  "query": "看 还能借",
+  "facts": {
+    "reader": "card-00912",
+    "branch": "junior",
+    "renewals_left": 2,
+    "mode": "email",
+    "exclude_group": "reminder"
+  },
+  "limit": 6
+}

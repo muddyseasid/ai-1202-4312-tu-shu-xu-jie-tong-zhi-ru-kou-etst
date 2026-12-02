@@ -1,0 +1,12 @@
+{
+  "expected": 1,
+  "batch": "approved-correction",
+  "at": 1796176950,
+  "aliases": [
+    {
+      "priority": 7,
+      "target": "图书 续借 复核",
+      "term": "还能借"
+    }
+  ]
+}

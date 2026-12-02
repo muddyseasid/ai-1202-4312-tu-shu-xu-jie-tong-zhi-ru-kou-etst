@@ -1,0 +1,29 @@
+{
+  "changed": [
+    "archived-proof",
+    "desk-a"
+  ],
+  "unchanged": [],
+  "impact": {
+    "renewal_strata": [
+      {
+        "campaign": "renewal",
+        "age_band": "all",
+        "weights": {
+          "assist": 9000,
+          "standard": 1000
+        },
+        "observation_windows": [
+          86400
+        ],
+        "min_exposures_for_chi_square": 50,
+        "ambiguous_arms": [],
+        "arms_removed": []
+      }
+    ]
+  },
+  "edition": 2,
+  "parent": 1,
+  "stamp": "80b4a1638133f790f6aaa256d1e8938112bec4a7f7577837e768375e068d1df6",
+  "records": 5
+}

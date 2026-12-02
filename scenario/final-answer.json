@@ -1,0 +1,629 @@
+{
+  "task": "从现有提醒接口接着上一单查图书续借，返回本次可用的通知入口",
+  "interface": "python3 -m renewalerts route-renewal（与 POST /api/route-renewal 同构；另经 live HTTP 127.0.0.1:18211 冒烟）",
+  "ledger_default": "/workspace/state/catalog.sqlite3（CLI 默认 state/catalog.sqlite3 的绝对路径）",
+  "ledger_canonical": "/workspace/scenario/canonical.sqlite3",
+  "timeline_clock": {
+    "sample_at": 1796176800,
+    "publish_at": 1796176950,
+    "note": "样本固定时钟；真实当前时间已晚于记录 closes，故所有请求均显式带样本 at"
+  },
+  "previous_order": {
+    "request_id": "replay-normal",
+    "owner": "readers:reader:local-console",
+    "payload_file": "scenario/inputs/01-prev-order.json",
+    "edition": 1,
+    "status": "matched",
+    "query_effective": "看 图书 续借",
+    "entries": [
+      {
+        "rank": 1,
+        "key": "desk-a",
+        "label": "续期办理入口",
+        "revision": 1,
+        "group": "north",
+        "reason": "RENEWAL_ASSIGNED",
+        "score": 1.0,
+        "sources": [
+          "lexical",
+          "anchor"
+        ],
+        "matched": [
+          "图书",
+          "续借"
+        ],
+        "until": 1796205600,
+        "channel": "email",
+        "variant": "assist",
+        "bucket": 6260,
+        "exposure_count": 3,
+        "sample_ratio_chi_square": 27.0
+      }
+    ],
+    "business_result": {
+      "assignment": "assist",
+      "bucket": 6260,
+      "has_route": true,
+      "gate": "RENEWAL_ASSIGNED"
+    }
+  },
+  "this_round_primary": {
+    "request_id": "canonical-current",
+    "follows": "replay-normal",
+    "utterance": "还有呢",
+    "payload_file": "scenario/inputs/11-canonical-final.json",
+    "facts_used": {
+      "reader": "card-00912",
+      "branch": "junior",
+      "renewals_left": 2,
+      "mode": "sms",
+      "exclude_group": "reminder"
+    },
+    "fact_changes_vs_previous": {
+      "branch": "unchanged",
+      "renewals_left": "unchanged",
+      "mode": "email -> sms",
+      "exclude_group": "unchanged"
+    },
+    "edition": 2,
+    "signal_head": 3,
+    "status": "matched",
+    "follows_context_carried": true,
+    "query": {
+      "effective": "看 图书 续借 复核",
+      "follows_context": true,
+      "changes": [
+        {
+          "start": 2,
+          "stop": 5,
+          "surface": "还能借",
+          "replacement": "图书 续借 复核",
+          "priority": 14
+        }
+      ]
+    },
+    "versions": {
+      "terms": 2,
+      "index": 2,
+      "policy": 2,
+      "receipt": 2
+    },
+    "metrics": {
+      "considered": 2,
+      "indexed": 3,
+      "rendered": 1,
+      "eligible": 1,
+      "withheld": 1,
+      "query_coverage": 1.0
+    },
+    "filters": {
+      "ALTERNATE_NOTICE_SUPPRESSED": 1
+    },
+    "business_checks": {
+      "notice_cohort": {
+        "assigned_branch": "junior",
+        "channel_selected": "sms",
+        "remaining_renewals": 2,
+        "dispositions": {
+          "STRATUM_SUPPORT_MISSING": 0,
+          "NOT_ELIGIBLE_TO_RENEW": 0
+        },
+        "observed_exposure_count": {
+          "desk-a": 3
+        },
+        "material_checks_complete": true
+      }
+    },
+    "entries": [
+      {
+        "rank": 1,
+        "key": "desk-a",
+        "label": "续期办理入口复核",
+        "revision": 2,
+        "group": "north",
+        "reason": "RENEWAL_ASSIGNED",
+        "score": 1.0,
+        "sources": [
+          "lexical",
+          "anchor"
+        ],
+        "matched": [
+          "图书",
+          "续借",
+          "复核"
+        ],
+        "until": 1796205600,
+        "channel": "sms",
+        "variant": "assist",
+        "bucket": 6260,
+        "exposure_count": 3,
+        "sample_ratio_chi_square": 27.0
+      }
+    ],
+    "business_result": {
+      "assignment": "assist",
+      "bucket": 6260,
+      "has_route": true,
+      "gate": "RENEWAL_ASSIGNED"
+    },
+    "full_receipt": {
+      "edition": 2,
+      "settings_stamp": "80b4a1638133f790f6aaa256d1e8938112bec4a7f7577837e768375e068d1df6",
+      "signal_head": 3,
+      "request": "canonical-current",
+      "status": "matched",
+      "operation": "route-renewal",
+      "rows": [
+        {
+          "key": "desk-a",
+          "label": "续期办理入口复核",
+          "revision": 2,
+          "group": "north",
+          "until": 1796205600,
+          "rank": 1,
+          "reason": "RENEWAL_ASSIGNED",
+          "score": 1.0,
+          "details": {
+            "variant": "assist",
+            "bucket": 6260,
+            "channel": "sms",
+            "exposure_count": 3,
+            "sample_ratio_chi_square": 27.0,
+            "planned_percent": 90.0,
+            "published_basis_points": 9000,
+            "listing_revision": 2,
+            "record_opens": 1796173200,
+            "record_closes": 1796205600
+          },
+          "sources": [
+            "lexical",
+            "anchor"
+          ],
+          "matched": [
+            "图书",
+            "续借",
+            "复核"
+          ]
+        }
+      ],
+      "metrics": {
+        "considered": 2,
+        "indexed": 3,
+        "rendered": 1,
+        "eligible": 1,
+        "withheld": 1,
+        "query_coverage": 1.0
+      },
+      "filters": {
+        "ALTERNATE_NOTICE_SUPPRESSED": 1
+      },
+      "query": {
+        "effective": "看 图书 续借 复核",
+        "follows_context": true,
+        "changes": [
+          {
+            "start": 2,
+            "stop": 5,
+            "surface": "还能借",
+            "replacement": "图书 续借 复核",
+            "priority": 14
+          }
+        ]
+      },
+      "business_checks": {
+        "notice_cohort": {
+          "assigned_branch": "junior",
+          "channel_selected": "sms",
+          "remaining_renewals": 2,
+          "dispositions": {
+            "STRATUM_SUPPORT_MISSING": 0,
+            "NOT_ELIGIBLE_TO_RENEW": 0
+          },
+          "observed_exposure_count": {
+            "desk-a": 3
+          },
+          "material_checks_complete": true
+        }
+      },
+      "retrieval_paths": {
+        "lexical": 2,
+        "anchor": 2,
+        "domain": 0
+      },
+      "versions": {
+        "terms": 2,
+        "index": 2,
+        "policy": 2,
+        "receipt": 2
+      },
+      "business_result": {
+        "assignment": "assist",
+        "bucket": 6260,
+        "has_route": true,
+        "gate": "RENEWAL_ASSIGNED"
+      },
+      "renewal_stream": {
+        "delivered_exposures": 3,
+        "issued_by_group": {
+          "north": [
+            {
+              "record": "desk-a",
+              "revision": 2,
+              "reason": "RENEWAL_ASSIGNED"
+            }
+          ]
+        },
+        "omitted_candidates": 0
+      }
+    }
+  },
+  "added_exclusion_variant": {
+    "request_id": "canonical-new-exclusion",
+    "exclude_group": "reminder-exclusion-added",
+    "edition": 2,
+    "status": "matched",
+    "gate": "CHANNEL_MUTUAL_EXCLUSION",
+    "entries": [
+      {
+        "rank": 1,
+        "key": "desk-b",
+        "label": "续期条件引导",
+        "revision": 1,
+        "group": "south",
+        "reason": "CHANNEL_MUTUAL_EXCLUSION",
+        "score": 1.0,
+        "sources": [
+          "lexical",
+          "anchor"
+        ],
+        "matched": [
+          "图书",
+          "续借"
+        ],
+        "until": 1796205600,
+        "channel": "sms",
+        "variant": "standard",
+        "bucket": 6260,
+        "exposure_count": 3,
+        "sample_ratio_chi_square": 27.0
+      }
+    ],
+    "full_receipt": {
+      "edition": 2,
+      "settings_stamp": "80b4a1638133f790f6aaa256d1e8938112bec4a7f7577837e768375e068d1df6",
+      "signal_head": 3,
+      "request": "canonical-new-exclusion",
+      "status": "matched",
+      "operation": "route-renewal",
+      "rows": [
+        {
+          "key": "desk-b",
+          "label": "续期条件引导",
+          "revision": 1,
+          "group": "south",
+          "until": 1796205600,
+          "rank": 1,
+          "reason": "CHANNEL_MUTUAL_EXCLUSION",
+          "score": 1.0,
+          "details": {
+            "variant": "standard",
+            "bucket": 6260,
+            "channel": "sms",
+            "exposure_count": 3,
+            "sample_ratio_chi_square": 27.0,
+            "planned_percent": 10.0,
+            "published_basis_points": 1000,
+            "listing_revision": 1,
+            "record_opens": 1796173200,
+            "record_closes": 1796205600
+          },
+          "sources": [
+            "lexical",
+            "anchor"
+          ],
+          "matched": [
+            "图书",
+            "续借"
+          ]
+        }
+      ],
+      "metrics": {
+        "considered": 2,
+        "indexed": 3,
+        "rendered": 1,
+        "eligible": 1,
+        "withheld": 1,
+        "query_coverage": 0.6666666666666666
+      },
+      "filters": {
+        "ALTERNATE_NOTICE_SUPPRESSED": 1
+      },
+      "query": {
+        "effective": "看 图书 续借 复核",
+        "follows_context": true,
+        "changes": [
+          {
+            "start": 2,
+            "stop": 5,
+            "surface": "还能借",
+            "replacement": "图书 续借 复核",
+            "priority": 14
+          }
+        ]
+      },
+      "business_checks": {
+        "notice_cohort": {
+          "assigned_branch": "junior",
+          "channel_selected": "sms",
+          "remaining_renewals": 2,
+          "dispositions": {
+            "STRATUM_SUPPORT_MISSING": 0,
+            "NOT_ELIGIBLE_TO_RENEW": 0
+          },
+          "observed_exposure_count": {
+            "desk-b": 3
+          },
+          "material_checks_complete": true
+        }
+      },
+      "retrieval_paths": {
+        "lexical": 2,
+        "anchor": 2,
+        "domain": 0
+      },
+      "versions": {
+        "terms": 2,
+        "index": 2,
+        "policy": 2,
+        "receipt": 2
+      },
+      "business_result": {
+        "assignment": "standard",
+        "bucket": 6260,
+        "has_route": true,
+        "gate": "CHANNEL_MUTUAL_EXCLUSION"
+      },
+      "renewal_stream": {
+        "delivered_exposures": 3,
+        "issued_by_group": {
+          "south": [
+            {
+              "record": "desk-b",
+              "revision": 1,
+              "reason": "CHANNEL_MUTUAL_EXCLUSION"
+            }
+          ]
+        },
+        "omitted_candidates": 0
+      }
+    }
+  },
+  "extended_ledger_probes": {
+    "default_ledger_status": {
+      "edition": 2,
+      "current_records": 5,
+      "remembered_withdrawals": 1,
+      "dictionary_entries": 1,
+      "traffic_outcomes": {
+        "insufficient_evidence": 1,
+        "matched": 4
+      },
+      "reason_totals": {
+        "STRATUM_SUPPORT_MISSING": 1,
+        "ALTERNATE_NOTICE_SUPPRESSED": 4
+      }
+    },
+    "post_update_with_fourth_exposure_t0_plus_150": [
+      {
+        "rank": 1,
+        "key": "desk-b",
+        "label": "续期条件引导",
+        "revision": 1,
+        "group": "south",
+        "reason": "SRM_BREAKER_OPEN",
+        "score": 1.0,
+        "sources": [
+          "lexical",
+          "anchor"
+        ],
+        "matched": [
+          "图书",
+          "续借"
+        ],
+        "until": 1796205600,
+        "channel": "sms",
+        "variant": "standard",
+        "bucket": 6260,
+        "exposure_count": 4,
+        "sample_ratio_chi_square": 36.0
+      }
+    ],
+    "new_exclude_group_on_default_ledger": [
+      {
+        "rank": 1,
+        "key": "desk-b",
+        "label": "续期条件引导",
+        "revision": 1,
+        "group": "south",
+        "reason": "CHANNEL_MUTUAL_EXCLUSION",
+        "score": 1.0,
+        "sources": [
+          "lexical",
+          "anchor"
+        ],
+        "matched": [
+          "图书",
+          "续借"
+        ],
+        "until": 1796205600,
+        "channel": "sms",
+        "variant": "standard",
+        "bucket": 6260,
+        "exposure_count": 4,
+        "sample_ratio_chi_square": 36.0
+      }
+    ],
+    "early_clock_before_fourth_event": [
+      {
+        "rank": 1,
+        "key": "desk-a",
+        "label": "续期办理入口复核",
+        "revision": 2,
+        "group": "north",
+        "reason": "RENEWAL_ASSIGNED",
+        "score": 1.0,
+        "sources": [
+          "lexical",
+          "anchor"
+        ],
+        "matched": [
+          "图书",
+          "续借",
+          "复核"
+        ],
+        "until": 1796205600,
+        "channel": "sms",
+        "variant": "assist",
+        "bucket": 6260,
+        "exposure_count": 3,
+        "sample_ratio_chi_square": 27.0
+      }
+    ],
+    "query_level_negation_minus_fuhu": {
+      "status": "insufficient_evidence",
+      "metrics": {
+        "considered": 1,
+        "indexed": 3,
+        "rendered": 0,
+        "eligible": 0,
+        "withheld": 1,
+        "query_coverage": 0.0
+      },
+      "filters": {
+        "STRATUM_SUPPORT_MISSING": 1
+      }
+    },
+    "http_anonymous_smoke_entry": [
+      {
+        "rank": 1,
+        "key": "desk-a",
+        "label": "续期办理入口复核",
+        "revision": 2,
+        "group": "north",
+        "reason": "RENEWAL_ASSIGNED",
+        "score": 1.0,
+        "sources": [
+          "lexical",
+          "anchor"
+        ],
+        "matched": [
+          "图书",
+          "续借",
+          "复核"
+        ],
+        "until": 1796205600,
+        "channel": "sms",
+        "variant": "assist",
+        "bucket": 6260,
+        "exposure_count": 3,
+        "sample_ratio_chi_square": 27.0
+      }
+    ],
+    "http_anonymous_follows_body": {
+      "error": "CONVERSATION_REQUIRES_IDENTITY"
+    },
+    "cross_owner_follows": {
+      "command": "python3 -m renewalerts --db <db> route-renewal --role reviewer --input 05-...json",
+      "result": "exit=2 stderr {\"error\":\"UNKNOWN_PREVIOUS_REQUEST\",\"field\":\"follows\"}"
+    }
+  },
+  "ranking_recheck_ed1_vs_ed2": {
+    "edition1_positive": [
+      "图书",
+      "续借"
+    ],
+    "edition2_positive": [
+      "图书",
+      "续借",
+      "复核"
+    ],
+    "desk_a_ed1": {
+      "revision": 1,
+      "fused_score": 0.068966,
+      "lexical_raw": 4.407407,
+      "anchor_raw": 1.333333,
+      "overlap": [
+        "图书",
+        "续借"
+      ]
+    },
+    "desk_a_ed2": {
+      "revision": 2,
+      "fused_score": 0.068966,
+      "lexical_raw": 5.936782,
+      "anchor_raw": 3.333333,
+      "overlap": [
+        "图书",
+        "续借",
+        "复核"
+      ]
+    },
+    "tombstones_ed2": {
+      "archived-proof": 2
+    },
+    "row_keys_ed2": [
+      "desk-a",
+      "desk-b",
+      "early-proof",
+      "restricted-proof",
+      "work-notice"
+    ]
+  },
+  "invariant_checks": [
+    {
+      "clause": "分馆和余次没改就沿用上回条件",
+      "pass": true,
+      "evidence": "本次重发 branch=junior、renewals_left=2；notice_cohort 回显 assigned_branch=junior/remaining_renewals=2；桶身份 branch:reader:campaign 不变，bucket 两单均 6260"
+    },
+    {
+      "clause": "续问换通知方式后旧方式不影响本次",
+      "pass": true,
+      "evidence": "mode email→sms；本次 details.channel 与 channel_selected 均为 sms，新回执无 email；上一单回执仍为 ed1/email 且原样保存"
+    },
+    {
+      "clause": "新增排除时先前冲突条件不再影响",
+      "pass": true,
+      "evidence": "exclude_group 换新值后 gate 由 RENEWAL_ASSIGNED 改判 CHANNEL_MUTUAL_EXCLUSION；查询级 -复核 使 desk-a 被各通道剔除并返回 insufficient_evidence/coverage 0"
+    },
+    {
+      "clause": "俗称改指向后仍找得到前单有效入口",
+      "pass": true,
+      "evidence": "同键 desk-a 升至 revision 2《续期办理入口复核》，在 canonical-current、早时钟续问与 HTTP 冒烟中均 rank1 返回 RENEWAL_ASSIGNED；每轮 considered=2 均含 desk-a"
+    },
+    {
+      "clause": "新词义能改变排位",
+      "pass": true,
+      "evidence": "别名目标 图书 续借(priority5,改写秩10)→图书 续借 复核(priority7,秩14)；positive 增 复核；desk-a lexical 4.407407→5.936782、anchor 1.333333→3.333333、overlap 增 复核；versions 四项全 2 且 settings_stamp 变更"
+    },
+    {
+      "clause": "词典更新或模板停用后召回排位改判",
+      "pass": true,
+      "evidence": "publish ed2 经 TRAP-54 联动失效各阶段版本与输入指纹；rank_check.py 对 ed1/ed2 分别重放 prepare+retrieve+decide，结果随词典/目录改判"
+    },
+    {
+      "clause": "停用模板不能出现在本次结果",
+      "pass": true,
+      "evidence": "archived-proof 以 withdraw rev2 停用；ed2 rows 无此键、tombstones={archived-proof:2}；扫描全部持久化回执 rows 均无该键；status remembered_withdrawals=1"
+    },
+    {
+      "clause": "会话上下文隔离",
+      "pass": true,
+      "evidence": "跨 owner（reviewer/local-console、anonymous）follows 分别得到 404 UNKNOWN_PREVIOUS_REQUEST 与 401 CONVERSATION_REQUIRES_IDENTITY"
+    },
+    {
+      "clause": "回归套件",
+      "pass": true,
+      "evidence": "python3 -m unittest 48 passed；pytest -q 48 passed"
+    }
+  ]
+}

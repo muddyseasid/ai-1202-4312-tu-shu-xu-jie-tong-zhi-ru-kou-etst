@@ -1,0 +1,12 @@
+{
+  "at": 1796176830,
+  "data": {
+    "arm": "standard",
+    "propensity": 0.1,
+    "receipt": "exposure-04"
+  },
+  "event": "observed-4",
+  "kind": "exposure",
+  "revision": 1,
+  "target": "desk-b"
+}
